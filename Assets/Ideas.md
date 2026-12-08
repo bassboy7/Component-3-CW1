@@ -1,0 +1,1 @@
+ideas to expand on this could be to add a new control system to each player character so that they have their cutom inputs to make them more unique
