@@ -22,30 +22,29 @@ public class PlayerSwap : MonoBehaviour
     {
         if (Swap.action.WasPressedThisFrame())
         {
+            Vector3 position = characters[currentActive].transform.position;
             Debug.Log("Can Swap");
-            if (currentActive == characters.Length - 1) currentActive = 0;
-            else currentActive++;
+            if (currentActive == characters.Length - 1)
+            {
+                currentActive = 0;
+            }
+            else
+            {
+                currentActive++;
+            }
+
             for (int i = 0; i < characters.Length; i++)
             {
 
                 if (i == currentActive)
                 {
-
                     characters[i].SetActive(true);
-                    if (currentActive == 0)
-                    {
-                        characters[i].transform.position = characters[characters.Length - 1].transform.position;
-                    }
-                    else
-                    {
-                        characters[i].transform.position = characters[i - 1].transform.position;
-                    }
-
+                    characters[i].transform.position = position;
                 }
-
-                else characters[i].SetActive(false);
-
-
+                else
+                {
+                    characters[i].SetActive(false);
+                }
             }
         }
     }

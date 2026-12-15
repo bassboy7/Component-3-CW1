@@ -12,30 +12,20 @@ public class CharacterSwapper : MonoBehaviour
     void Start () {
 
         modelNumber = 0;
+        for (int i = 0; i < modelArray.Length; i++)
+        {
+            modelArray[i].SetActive(false);
+        }
         ModelSwitch();
-
     }
 
     void ModelSwitch()
     {
-        for (int x = 0; x < modelArray.Length; x++)
-        {
-            if (x == modelNumber)
-            {
-                modelArray[x].SetActive(true);
-                modelArray[x].transform.position = modelArray[x].transform.position;
-            }
-            else
-            {
-                modelArray[x].SetActive(false);
-                modelArray[x].transform.position = modelArray[x].transform.position;
-            }
-        }
-        modelNumber += 1;
-        if (modelNumber > modelArray.Length - 1)
-        {
-            modelNumber = 0;
-        }
+        Vector3 position = modelArray[modelNumber].transform.position;
+        modelArray[modelNumber].SetActive(false);
+        modelNumber = (modelNumber + 1) % modelArray.Length;
+        modelArray[modelNumber].SetActive(true);
+        modelArray[modelNumber].transform.position = position;
     }
 
     void Update()
