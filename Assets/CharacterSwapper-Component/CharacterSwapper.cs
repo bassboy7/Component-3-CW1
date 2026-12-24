@@ -32,7 +32,6 @@ public class CharacterSwapper : MonoBehaviour
     {
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
-            Debug.Log("Please");
             ModelSwitch();
         }   
     }
